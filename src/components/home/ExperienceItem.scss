@@ -1,0 +1,22 @@
+.experience-item {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  padding: 0 24px;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 575px) {
+  .experience-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,14 @@
+.site-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 48px 0;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .site-logo {
+    padding: 28px 0;
+  }
+}

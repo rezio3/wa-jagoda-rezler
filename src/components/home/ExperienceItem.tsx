@@ -1,36 +1,28 @@
 import CustomText from "../elements/CustomText";
-import wavesImg from "../../img/waves.svg";
+import Waves from "../elements/Waves";
+import "./ExperienceItem.scss";
 
 type ExperienceItemProps = {
   text: string;
   img: string;
-  length: number;
-  index: number;
+  isLast: boolean;
 };
 
 const ExperienceItem: React.FC<ExperienceItemProps> = ({
   text,
   img,
-  length,
-  index,
+  isLast,
 }) => {
-  console.log(length - 1 === index);
   return (
-    <div className="d-flex flex-column align-items-center ">
-      <div style={{ width: 800, minWidth: 800 }} className="d-flex">
-        <img src={img} alt="exp-icon" className="me-5" />
-        <CustomText fontSize={18} fontWeight={300} headerType="span">
+    <>
+      <div className="experience-item">
+        <img src={img} alt="" className="experience-item__icon" />
+        <CustomText headerType="p" fontSize={18} fontWeight={300}>
           {text}
         </CustomText>
       </div>
-      {length - 1 !== index && (
-        <img
-          src={wavesImg}
-          alt="waves-img"
-          style={{ margin: "50px 0px", width: 850, minWidth: 850 }}
-        />
-      )}
-    </div>
+      {!isLast && <Waves className="my-5" />}
+    </>
   );
 };
 

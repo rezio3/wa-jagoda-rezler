@@ -1,56 +1,67 @@
-import { colors } from "../../assets/colors";
+import { NavLink } from "react-router";
+import FacebookIcon from "@mui/icons-material/Facebook";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import { contact, navLinks } from "../../data/site";
+import footerWaves from "../../img/footerWaves.svg";
 import CustomText from "../elements/CustomText";
 import Header from "../elements/Header";
 import SectionWrapper from "../elements/SectionWrapper";
-import footerWaves from "../../img/footerWaves.svg";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
+import "./Footer.scss";
+
+const socials = [
+  { name: "Facebook", url: contact.facebook, Icon: FacebookIcon },
+  { name: "Instagram", url: contact.instagram, Icon: InstagramIcon },
+];
 
 const Footer = () => {
   return (
-    <div
-      className="w-100 d-flex flex-column align-items-center"
-      style={{ backgroundColor: colors.salmon }}
-    >
-      <SectionWrapper className="d-flex align-items-center justify-content-between">
+    <footer className="site-footer">
+      <SectionWrapper className="site-footer__content">
         <Header />
-
-        <ul className="list-unstyled d-flex">
-          {footerNavButtons.map((navButton, index) => (
-            <li key={navButton.txt + index}>
-              <CustomText
-                fontWeight={500}
-                fontSize={13}
-                style={{ cursor: "pointer" }}
-                className="p-3"
-              >
-                {navButton.txt}
-              </CustomText>
-            </li>
-          ))}
-          <div className="ms-5">
-            <FacebookIcon className="mx-2" style={{ cursor: "pointer" }} />
-            <InstagramIcon className="mx-2" style={{ cursor: "pointer" }} />
+        <div className="site-footer__links">
+          <ul className="site-footer__nav">
+            {navLinks.map(({ txt, link }) => (
+              <li key={link}>
+                <NavLink to={link} className="nav-link-item">
+                  {txt}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <div className="site-footer__socials">
+            {socials.map(({ name, url, Icon }) =>
+              url ? (
+                <a
+                  key={name}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={name}
+                >
+                  <Icon />
+                </a>
+              ) : (
+                import.meta.env.DEV && (
+                  <span key={name} title={`Uzupełnij link: ${name}, src/data/site.ts`}>
+                    <Icon opacity={0.35} />
+                  </span>
+                )
+              )
+            )}
           </div>
-        </ul>
+        </div>
       </SectionWrapper>
-      <img src={footerWaves} alt="waves-img" className="w-100" />
-      <CustomText fontSize={12} style={{ color: "#787878" }}>
-        {" "}
-        &#169; 2025, Domigrafikuje
-      </CustomText>
-      <CustomText fontSize={12} style={{ color: "#787878" }} className="mb-4">
-        Developed by Jakub Rezler Frontend Services
-      </CustomText>
-    </div>
+      <img src={footerWaves} alt="" className="site-footer__waves" />
+      <div className="site-footer__legal">
+        <CustomText headerType="p" fontSize={12}>
+          &#169; {new Date().getFullYear()}, Domigrafikuje
+        </CustomText>
+        <CustomText headerType="p" fontSize={12}>
+          Developed by Jakub Rezler Frontend Services
+        </CustomText>
+      </div>
+    </footer>
   );
 };
 
 export default Footer;
-
-const footerNavButtons = [
-  { txt: "O MNIE", link: "" },
-  { txt: "CONTENT CREATOR", link: "" },
-  { txt: "OFERTA", link: "" },
-  { txt: "KONTAKT", link: "" },
-];

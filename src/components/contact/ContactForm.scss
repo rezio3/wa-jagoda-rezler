@@ -1,0 +1,34 @@
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1px solid #858b9b;
+    border-radius: 20px;
+    background-color: #fff;
+    color: inherit;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  select {
+    height: 50px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}

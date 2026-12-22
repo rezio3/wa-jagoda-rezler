@@ -1,14 +1,22 @@
 .custom-button {
+  display: inline-flex;
+  width: fit-content;
   padding: 10px 40px;
   border: none;
-  background-color: #e1e1b9;
-  border-radius: 20px;
+  border-radius: 22px;
+  background-color: var(--olive);
+  font-family: "Outfit", sans-serif;
   text-transform: uppercase;
-  font-family: "Outfit";
+  text-decoration: none;
   cursor: pointer;
-  transition: 0.2s;
-  display: flex;
+  transition: background-color 0.2s;
 }
+
 .custom-button:hover {
-  background-color: #f1f1d8;
+  background-color: var(--olive-light);
+}
+
+/* Na jasnooliwkowym tle hover musi pójść w drugą stronę. */
+.cta-section .custom-button:hover {
+  background-color: #d3d3a2;
 }

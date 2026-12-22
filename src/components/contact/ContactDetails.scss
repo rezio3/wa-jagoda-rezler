@@ -1,0 +1,17 @@
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 0;
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 300;
+    overflow-wrap: anywhere;
+  }
+}

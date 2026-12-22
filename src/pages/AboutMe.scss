@@ -1,0 +1,38 @@
+.about-me {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 56px;
+
+  /* Kadr na Jagodę zamiast powtórki całego zdjęcia ze strony głównej. */
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 24px;
+    object-fit: cover;
+    object-position: 53% 50%;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-me {
+    grid-template-columns: 1fr;
+    gap: 36px;
+
+    &__values {
+      grid-template-columns: 1fr;
+    }
+  }
+}

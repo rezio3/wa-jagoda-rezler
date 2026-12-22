@@ -1,9 +1,10 @@
+import type { CSSProperties, ReactNode } from "react";
 import "./SectionWrapper.scss";
 
 type SectionWrapperProps = {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
-  style?: any;
+  style?: CSSProperties;
   maxWidth?: string;
 };
 

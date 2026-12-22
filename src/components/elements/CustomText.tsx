@@ -1,8 +1,10 @@
+import type { CSSProperties, ReactNode } from "react";
+
 type Tag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span" | "p";
 type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
 
 type CustomTextProps = {
-  children: React.ReactNode;
+  children: ReactNode;
   headerType?: Tag;
   fontWeight?: FontWeight;
   fontSize?: string | number;
@@ -11,7 +13,7 @@ type CustomTextProps = {
   lineHeight?: string;
   fontFamily?: "Outfit, sans-serif" | "Playfair Display, serif";
   onClick?: () => void;
-  style?: any;
+  style?: CSSProperties;
 };
 
 const CustomText: React.FC<CustomTextProps> = ({
@@ -36,7 +38,7 @@ const CustomText: React.FC<CustomTextProps> = ({
         fontWeight,
         letterSpacing,
         lineHeight: lineHeight,
-        cursor: onClick ? "pointer" : "default",
+        cursor: onClick ? "pointer" : undefined,
         ...style,
       }}
       onClick={onClick}

@@ -1,0 +1,49 @@
+.page-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 320px;
+  padding: 56px 0;
+  overflow: hidden;
+
+  &__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+  }
+
+  &__text h1 {
+    text-transform: uppercase;
+  }
+
+  &__squiggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+  }
+}
+
+/* Bez miejsca obok tekstu zawijas schodzi pod niego. */
+@media (max-width: 1099px) {
+  .page-intro {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 32px;
+    padding: 40px 0 0;
+
+    &__text {
+      max-width: 620px;
+    }
+
+    &__squiggle {
+      position: static;
+      align-self: flex-end;
+      height: 150px;
+    }
+  }
+}

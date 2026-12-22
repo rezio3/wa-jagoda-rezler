@@ -1,26 +1,21 @@
+import { Link } from "react-router";
 import CustomText from "./CustomText";
+import "./Header.scss";
 
 const Header = () => {
   return (
-    <div className="d-flex align-items-center flex-column gap-1 py-5">
-      <CustomText
-        headerType="h1"
-        fontSize={24}
-        fontWeight={400}
-        letterSpacing={3.5}
-      >
+    <Link to="/" className="site-logo" aria-label="Jagoda Rezler, strona główna">
+      <CustomText fontSize={24} letterSpacing={3.5}>
         JAGODA REZLER
       </CustomText>
       <CustomText
-        headerType="h2"
         fontSize={14}
-        fontWeight={400}
         letterSpacing={2}
         fontFamily="Playfair Display, serif"
       >
         wirtualna asystentka
       </CustomText>
-    </div>
+    </Link>
   );
 };
 

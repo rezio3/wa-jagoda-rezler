@@ -1,0 +1,11 @@
+.contact-page {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 48px 80px;
+}
+
+@media (max-width: 767px) {
+  .contact-page {
+    grid-template-columns: 1fr;
+  }
+}

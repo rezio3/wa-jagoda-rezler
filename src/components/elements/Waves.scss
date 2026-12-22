@@ -1,0 +1,7 @@
+/* Stała wysokość + cover: na telefonie fala jest przycinana, a nie zgniatana. */
+.waves {
+  display: block;
+  width: 100%;
+  height: 6px;
+  object-fit: cover;
+}

@@ -1,38 +1,44 @@
-import { colors } from "../../assets/colors";
-import CustomText from "../elements/CustomText";
-import SectionWrapper from "../elements/SectionWrapper";
+import { useState } from "react";
+import { NavLink } from "react-router";
+import CloseIcon from "@mui/icons-material/Close";
+import MenuIcon from "@mui/icons-material/Menu";
+import { navLinks } from "../../data/site";
 import "./Navigation.scss";
 
 const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+
   return (
-    <div
-      className="nav-bar-container d-flex justify-content-center align-items-center"
-      style={{ backgroundColor: colors.salmon }}
+    <nav
+      className="nav-bar"
+      aria-label="Główna nawigacja"
+      onKeyDown={(e) => e.key === "Escape" && close()}
     >
-      <SectionWrapper className="my-0 d-flex justify-content-center">
-        <ul className="list-unstyled d-flex w-75 justify-content-between my-0">
-          {navButtons.map((navButton, index) => (
-            <li key={navButton.txt + index}>
-              <CustomText
-                fontWeight={500}
-                fontSize={13}
-                style={{ cursor: "pointer" }}
-                className="p-3"
-              >
-                {navButton.txt}
-              </CustomText>
-            </li>
-          ))}
-        </ul>
-      </SectionWrapper>
-    </div>
+      <button
+        type="button"
+        className="nav-bar__toggle"
+        aria-expanded={isOpen}
+        aria-controls="main-menu"
+        onClick={() => setIsOpen((open) => !open)}
+      >
+        {isOpen ? <CloseIcon /> : <MenuIcon />}
+        {isOpen ? "ZAMKNIJ" : "MENU"}
+      </button>
+      <ul
+        id="main-menu"
+        className={`nav-bar__list ${isOpen ? "nav-bar__list--open" : ""}`}
+      >
+        {navLinks.map(({ txt, link }) => (
+          <li key={link}>
+            <NavLink to={link} className="nav-link-item" onClick={close}>
+              {txt}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 };
 
 export default Navigation;
-const navButtons = [
-  { txt: "O MNIE", link: "" },
-  { txt: "CONTENT CREATOR", link: "" },
-  { txt: "OFERTA", link: "" },
-  { txt: "KONTAKT", link: "" },
-];

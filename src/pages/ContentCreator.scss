@@ -1,0 +1,51 @@
+.process {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 32px;
+    padding-bottom: 44px;
+    counter-increment: step;
+  }
+
+  li::before {
+    content: counter(step);
+    z-index: 1;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--olive);
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+  }
+
+  /* Oliwkowa linia łącząca kroki. */
+  li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 26px;
+    bottom: -26px;
+    left: 22px;
+    width: 8px;
+    background-color: var(--olive);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .process li {
+    gap: 20px;
+  }
+}
